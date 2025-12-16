@@ -1,19 +1,3 @@
-#!/usr/bin/env python3
-"""prepare_wordlists.py
-
-1) download_and_filter_wordlist(download_url, out_path, min_len=3, max_len=8, force_include=[])
-   - Downloads a large public English wordlist (DWYL words_alpha.txt) and writes unique,
-     alphabetic words whose length is between min_len and max_len (inclusive) to out_path,
-     one-per-line, uppercase and sorted.
-   - If force_include contains words (strings), they will be added even if they fall
-     outside the length bounds. The function returns the count written.
-
-2) make_bytes_wordlist(in_text_path, out_bytes_path, ensure_words=[])
-   - Reads an input word-list (one word per line), validates ascii A-Z-only words,
-     uppercases them, deduplicates/sorts, optionally ensures ensure_words are included,
-     and writes them as newline-separated ASCII bytes to out_bytes_path (binary file).
-"""
-
 import requests
 import re
 
