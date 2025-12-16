@@ -6,14 +6,16 @@ def vigenere_decrypt(ciphertext, key):
     key = key.lower()
     key_indices = [ascii_lowercase.index(k) for k in key]
     plaintext = []
-    ki = 0
-    for c in ciphertext:
-        if c in ascii_lowercase:
-            pi = (ascii_lowercase.index(c) - key_indices[ki % len(key)]) % 26
+    pos = 0
+    for char in ciphertext:
+        # ignore non ascii stuff
+        if char in ascii_lowercase:
+            # actual vigenere part, shifting cipher character according to corresponding key character
+            pi = (ascii_lowercase.index(char) - key_indices[pos % len(key)]) % 26
             plaintext.append(ascii_lowercase[pi])
-            ki += 1
+            pos += 1
         else:
-            plaintext.append(c)
+            plaintext.append(char)
     return ''.join(plaintext)
 
 
@@ -27,17 +29,19 @@ def columnar_transposition_decrypt(ciphertext, key):
     cols = [''] * n_cols
     start = 0
 
+    # rearranges columns
     for i in key_order:
         length = n_rows + (1 if i < short_cols else 0)
         cols[i] = ciphertext[start:start + length]
         start += length
 
-    plaintext = ''
+    # assembles plaintext from columns
+    plaintext = []
     for i in range(n_rows + 1):
         for col in cols:
             if i < len(col):
-                plaintext += col[i]
-    return plaintext
+                plaintext.append(col[i])
+    return ''.join(plaintext)
 
 
 def try_all_keys(ciphertext, wordlist_path, cribs):
@@ -53,6 +57,7 @@ def try_all_keys(ciphertext, wordlist_path, cribs):
         v_plain = vigenere_decrypt(c_plain, key)
 
         # print(v_plain)
+        # finishes if all cribs in plaintext
         if all(crib in v_plain for crib in cribs):
             print(f"\nKey found: {key}")
             print(f"Plaintext snippet: {v_plain}")
